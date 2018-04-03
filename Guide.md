@@ -349,6 +349,12 @@ before you use input tag, add `FormsModule` to `app.module.ts`
 ...
 ```
 
+add import at the top of the file.
+
+```
+import { FormsModule } from '@angular/forms';
+```
+
 add a new method to `todos.component.ts`
 
 ```

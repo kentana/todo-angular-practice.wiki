@@ -395,7 +395,9 @@ now, you can get all todos and update a todo.
 
 you can add features below at the same way.
 
-create/delete todos, done/undone todos, star/unstar todos.
+- create/delete todos
+- done/undone todos
+- star/unstar todos
 
 
 ## Before you finish

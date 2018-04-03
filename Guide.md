@@ -392,7 +392,11 @@ info is [here](https://angular.io/guide/template-syntax).
 ## Modify free
 
 now, you can get all todos and update a todo.
+
 So you can do anything!
+
+ex) create/delete todos, done/undone todos, star/unstar todos.
+
 
 ## Before you finish
 

@@ -12,7 +12,8 @@
 
 1. docker環境の構築方法
 2. Rails APIの作成方法
-3. jasmineやprotoractorを使用したテスト
+3. CSSによるスタイル
+4. jasmineやprotoractorを使用したテスト
 
 ## 準備
 

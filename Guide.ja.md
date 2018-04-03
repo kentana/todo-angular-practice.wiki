@@ -244,4 +244,66 @@ $ node_modules/.bin/ng generate component todos
 
 保存すると、ブラウザの表示が、 `todos works!` になるはずです。
 
-## 
+## 全てのtodoを取得
+
+todosコンポーネントで `getTodos` を呼び出します。
+
+`todos.component.ts` に、todoサービスをDIします。
+
+```
+constructor(
+  private todoService: TodoService,
+) {}
+```
+
+TodoServiceのimportを確認してください。
+追加されていなければ、以下をファイル上部に足してください。
+
+```
+import { TodoService } from '../todo.service';
+```
+
+get APIのレスポンスを格納するため、todosプロパティを宣言します。
+
+```
+export class TodosComponent implements OnInit {
+  todos: Todo[] = [];
+  ...
+}
+```
+
+import文が追加されなかった場合は、以下を追加してください。
+
+```
+import { Todo } from '../todo';
+```
+
+次に、サービスのメソッドを呼ぶメソッドを足します。
+
+```
+ngOnInit() {
+  }
+
+  /**
+   * get todos from api.
+   * @returns void
+   */
+  getTodos(): void {
+    this.todoService.getTodoes()
+      .subscribe(todos => this.todos = todos);
+  }
+```
+
+最後に、initの中で、上記のメソッドを呼びます。
+
+```
+  ngOnInit() {
+    this.getTodos();
+  }
+```
+
+`ngOnInit` はライフサイクルフックのメンバーです。
+
+ライフサイクルフックの情報は、 [ここ](https://angular.io/guide/lifecycle-hooks)を参照してください。
+
+保存すると、todoコンポーネントの描画完了後に、getのAPIを呼ぶようになります。

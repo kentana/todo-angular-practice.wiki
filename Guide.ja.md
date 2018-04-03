@@ -233,3 +233,15 @@ todosコンポーネントを作成します。
 $ docker exec -it todo ash
 $ node_modules/.bin/ng generate component todos
 ```
+
+## todosコンポーネントを表示
+
+`src/app/app.component.html` を修正してください。
+
+```
+<app-todos></app-todos>
+```
+
+保存すると、ブラウザの表示が、 `todos works!` になるはずです。
+
+## 

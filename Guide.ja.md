@@ -378,3 +378,8 @@ import { FormsModule } from '@angular/forms';
   </div>
 </ng-container>
 ```
+
+`[(ngModel)]` は2wayバインディングです。詳細は[ここ](https://angular.io/guide/forms)です。
+
+`(click)` はテンプレートシンタックスです。詳細は[ここ](https://angular.io/guide/template-syntax)です。
+

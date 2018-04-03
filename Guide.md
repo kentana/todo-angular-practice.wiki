@@ -41,7 +41,7 @@ To confirm your environment, access `http://localhost:4200` to open angular welc
 
 ## Install bootstrap and font awesome(optional)
 
-this app use `bootstrap` and `font awesome` for style.
+the example app use `bootstrap` and `font awesome` for style.
 
 1. bootstrap
 

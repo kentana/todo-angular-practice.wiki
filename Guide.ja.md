@@ -307,3 +307,19 @@ ngOnInit() {
 ライフサイクルフックの情報は、 [ここ](https://angular.io/guide/lifecycle-hooks)を参照してください。
 
 保存すると、todoコンポーネントの描画完了後に、getのAPIを呼ぶようになります。
+
+## todoを表示
+
+`todos.component.html` を修正します。
+
+```
+<p>Todo List</p>
+
+<ng-container *ngFor="let todo of todos">
+  <p>name: {{todo.name}}</p>
+</ng-container>
+```
+
+`{{}}` はテンプレートシンタックスで、詳細は[ここ](https://angular.io/guide/template-syntax)です。
+中にtypescriptを書くことができます。
+

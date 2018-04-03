@@ -49,3 +49,152 @@ angularのwelcomeページが出ればOKです。
 $ docker exec -it todo ash
 $ npm install --save @ng-bootstrap/ng-bootstrap
 ```
+
+実行が完了したら、 `app.module.ts` に `NgbModule.forRoot()` を足してください。
+
+```
+@NgModule({
+...
+imports: [
+  ...
+  NgbModule.forRoot(),
+  ...
+],
+...
+})
+```
+
+`NgbModule` は手打ちすることをお勧めします。
+
+コード補完から選択すれば、自動でimport文が追加されるはずです。
+
+自動で追加されない場合は、以下の行をファイルの先頭に追加してください。
+
+```
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+```
+
+次に、bootstrapCDNのリンクを `index.html` に追加します。
+
+linkタグの内容は、 `<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">` です。
+
+```
+<head>
+  ...
+   <!-- bootstrap -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  ...
+</head>
+```
+
+これでbootstrapの準備は完了です。
+
+2. font awesome
+
+公式ページは[ここ](https://fontawesome.com/get-started)です。
+
+scriptタグを `index.html` に追加します。
+
+scriptタグの内容は、 `<script defer src="https://use.fontawesome.com/releases/v5.0.9/js/all.js" integrity="sha384-8iPTk2s/jMVj81dnzb/iFR2sdA7u06vHJyyLlAd4snFpCl/SnyUjRrbdJsw1pGIl" crossorigin="anonymous"></script>` です。
+
+```
+<head>
+...
+  <!-- font awesome -->
+  <script defer src="https://use.fontawesome.com/releases/v5.0.9/js/all.js" integrity="sha384-8iPTk2s/jMVj81dnzb/iFR2sdA7u06vHJyyLlAd4snFpCl/SnyUjRrbdJsw1pGIl" crossorigin="anonymous"></script>
+...
+</head>
+```
+
+これでfont awesomeの準備は完了です。
+
+
+## todoモデルの追加
+
+`src/app/todo.ts` にtodoモデルを追加します。
+
+```
+export class Todo {
+  id?: number;
+  name?: string;
+  memo?: string;
+  star?: boolean;
+  done?: boolean;
+
+  constructor() {
+    this.name = '';
+    this.star = false;
+    this.done = false;
+  }
+}
+```
+
+## todoサービスの追加
+
+todoサービスを `src/app/todo.service.ts` に追加します。
+
+このサービスは、 `get` メソッドと `update` メソッドのみを実装してあります。
+
+他のメソッドが必要になったら、 `get` と `update` を参考にして実装してみてください。
+
+```
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+import { Observable } from 'rxjs/Observable';
+import { of } from 'rxjs/observable/of';
+import { catchError, map, tap } from 'rxjs/operators';
+
+import { Todo } from './todo';
+
+const httpOptions = {
+  headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+};
+
+@Injectable()
+export class TodoService {
+
+  private todosUrl = 'http://localhost:3000/todos';
+
+  constructor(
+    private http: HttpClient,
+  ) { }
+
+  // get todos.
+  getTodoes(): Observable<Todo[]> {
+    return this.http.get<Todo[]>(this.todosUrl)
+      .pipe(
+        tap(res => this.log(`fetched todos`)),
+        catchError(this.handleError('getTodoes', []))
+      );
+  }
+
+  // update todo.
+  updateTodo(todo: Todo): Observable<any> {
+    const url = `${this.todosUrl}/${todo.id}`;
+    return this.http.put(url, todo, httpOptions).pipe(
+      tap(res => this.log(`updated todo`)),
+      catchError(this.handleError<any>('updateTodo'))
+    );
+  }
+
+  /**
+   * common error handler.
+   * @param operation - failed operation name.
+   * @param result - return value.
+   */
+  private handleError<T>(operation = 'operation', result?: T) {
+    return (error: any): Observable<T> => {
+
+      // TODO: better error handle.
+      alert(`${operation} failed: ${error.message}`);
+      return of(result as T);
+    };
+  }
+
+  // write log.
+  private log(message: string) {
+    console.log('TodoService: ' + message);
+  }
+}
+```

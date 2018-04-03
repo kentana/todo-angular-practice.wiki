@@ -17,7 +17,8 @@ these are not do in this hands on.
 
 1. How to build docker.
 2. How to build rails api.
-3. How to write test in jasmine and protoractor.
+3. CSS styling.
+4. How to write test in jasmine and protoractor.
 
 
 ## Prepare to practice

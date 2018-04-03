@@ -242,6 +242,12 @@ export class TodosComponent implements OnInit {
 }
 ```
 
+if your file will not add import automatically, add this line at the top of the file.
+
+```
+import { Todo } from '../todo';
+```
+
 next, add a method to call service method.
 
 ```

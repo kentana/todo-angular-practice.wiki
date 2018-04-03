@@ -47,7 +47,7 @@ the example app use `bootstrap` and `font awesome` for style.
 
 official page is [here](https://ng-bootstrap.github.io/#/getting-started).
 
-type or copy and paste these commands.
+run these commands.
 
 ```
 $ docker exec -it todo ash

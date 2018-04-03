@@ -33,7 +33,7 @@ dockerコンテナ実行後、以下のページにアクセスできます。
 
 開発環境の構築に問題がないか確認するため、 `http://localhost:4200` にアクセスしてください。
 
-angularのwelcomeページが出れば大丈夫です。
+angularのwelcomeページが出ればOKです。
 
 ## bootstrapとfont awesomeのインストール(任意)
 

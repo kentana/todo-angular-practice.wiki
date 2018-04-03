@@ -328,7 +328,7 @@ detail info is [here](https://angular.io/guide/structural-directives).
 
 `ngFor` is one of structural directives.
 
-structural directives' information is [here](the https://angular.io/guide/structural-directives).
+structural directives' information is [here](the https://angular.io/guide/structural-directives) .
 
 `{{}}` is a [template syntax](https://angular.io/guide/template-syntax).
 

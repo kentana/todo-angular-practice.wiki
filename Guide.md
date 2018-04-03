@@ -68,6 +68,13 @@ imports: [
 })
 ```
 
+if your file will not add import automatically, add this line at the top of the file.
+
+```
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+```
+
+
 next, add bootstrapCDN's link tag in your `index.html`.
 
 link tag is `<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">`

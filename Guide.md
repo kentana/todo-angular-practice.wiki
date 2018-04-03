@@ -393,9 +393,9 @@ info is [here](https://angular.io/guide/template-syntax).
 
 now, you can get all todos and update a todo.
 
-So you can do anything!
+you can add features below at the same way.
 
-ex) create/delete todos, done/undone todos, star/unstar todos.
+create/delete todos, done/undone todos, star/unstar todos.
 
 
 ## Before you finish

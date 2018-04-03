@@ -363,3 +363,15 @@ structural directives' information is [here](the https://angular.io/guide/struct
 
 info is [here](https://angular.io/guide/template-syntax).
 
+
+## Modify free
+
+now, you can get all todos and update a todo.
+So you can do anything!
+
+## Reference
+
+- [angular](https://angular.io/docs)
+- [bootstrap](https://getbootstrap.com/docs/4.0/getting-started/introduction/)
+- [font awesome](https://fontawesome.com/icons?d=gallery)
+- [ng-bootstrap](https://ng-bootstrap.github.io/#/getting-started)

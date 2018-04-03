@@ -102,15 +102,6 @@ script tag is `<script defer src="https://use.fontawesome.com/releases/v5.0.9/js
 now, font awesome is ready.
 
 
-## Create todos component
-
-create your first component.
-
-```
-$ docker exec -it todo ash
-$ ng generate component todos
-```
-
 ## Add todo model
 
 add todo model in `src/app/todo.ts`
@@ -171,6 +162,15 @@ export class TodoService {
       );
   }
 
+  // done todo.
+  doneTodo(todo: Todo): Observable<any> {
+    const url = `${this.todosUrl}/${todo.id}/done`;
+    return this.http.put(url, {}, httpOptions).pipe(
+      tap(res => this.log(`done todo`)),
+      catchError(this.handleError<any>('doneTodo'))
+    );
+  }
+
   /**
    * common error handler.
    * @param operation - failed operation name.
@@ -191,4 +191,14 @@ export class TodoService {
   }
 }
 
+```
+
+
+## Create todos component
+
+create your first component.
+
+```
+$ docker exec -it todo ash
+$ ng generate component todos
 ```

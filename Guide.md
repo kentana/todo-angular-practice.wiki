@@ -268,7 +268,7 @@ finally, call this method on init.
 
 `ngOnInit` is one of the life cycle hooks.
 
-if you are interested in life cycle hooks, check (here)[https://angular.io/guide/lifecycle-hooks].
+if you are interested in life cycle hooks, check [here](https://angular.io/guide/lifecycle-hooks).
 
 after you save, this app calls get api when todos component has prepared.
 

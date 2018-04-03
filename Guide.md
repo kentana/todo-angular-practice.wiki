@@ -193,6 +193,20 @@ export class TodoService {
 
 ```
 
+add todo service and http module to `app.module.ts`
+
+```
+...
+imports: [
+    BrowserModule,
+    NgbModule.forRoot(),
+    HttpClientModule,
+],
+...
+providers: [
+  TodoService,
+],
+```
 
 ## Create todos component
 
@@ -278,4 +292,16 @@ if you are interested in life cycle hooks, check [here](https://angular.io/guide
 
 after you save, this app calls get api when todos component has prepared.
 
-## 
+## List todos
+
+modify `todos.component.html`
+
+```
+<p>Todo List</p>
+
+<ng-container *ngFor="let todo of todos">
+  <p>name: {{todo.name}}</p>
+</ng-container>
+```
+
+`{{}}` 

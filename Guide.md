@@ -200,5 +200,5 @@ create your first component.
 
 ```
 $ docker exec -it todo ash
-$ ng generate component todos
+$ node_modules/.bin/ng generate component todos
 ```

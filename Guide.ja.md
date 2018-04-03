@@ -332,3 +332,49 @@ ngOnInit() {
 詳細は[ここ](https://angular.io/guide/template-syntax)です。
 
 
+## todoを更新する
+
+inputタグを使用する前に、 `app.module.ts` に `FormsModule` を追加します。
+
+```
+...
+  imports: [
+    NgbModule.forRoot(),
+    BrowserModule,
+    HttpClientModule,
+    FormsModule,
+  ],
+...
+```
+
+import文も追加します。
+
+```
+import { FormsModule } from '@angular/forms';
+```
+
+`todos.component.ts` に新しいメソッドを追加します。
+
+```
+ /**
+  * save todo.
+  */
+  saveTodo(todo: Todo) {
+    this.todoService.updateTodo(todo).subscribe((res) => {
+      this.getTodos();
+    });
+  }
+```
+
+`todos.component.html` を修正します。
+
+```
+<p>Todo List</p>
+
+<ng-container *ngFor="let todo of todos">
+  <div>
+    <input [(ngModel)]="todo.name">
+    <button type="button" class="btn btn-primary add" (click)="saveTodo(todo)">save</button>
+  </div>
+</ng-container>
+```

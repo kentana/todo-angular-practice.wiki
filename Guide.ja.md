@@ -320,6 +320,15 @@ ngOnInit() {
 </ng-container>
 ```
 
-`{{}}` はテンプレートシンタックスで、詳細は[ここ](https://angular.io/guide/template-syntax)です。
-中にtypescriptを書くことができます。
+`ng-container` はangularの特別なタグです。
+
+このタグはHTMLに影響を与えません。
+詳細は[ここ](https://angular.io/guide/structural-directives)です。
+
+`ngFor` はテンプレート内でのループ処理を行うために使用します。
+詳細は[ここ](https://angular.io/guide/structural-directives)です。
+
+`{{}}` は中にtypescriptを書くことができます。
+詳細は[ここ](https://angular.io/guide/template-syntax)です。
+
 

@@ -29,5 +29,164 @@ these are not do in this hands on.
 4. execute docker up script.   
   `$ ./script/docker-up.sh`
 
-## 
+after you up docker containers, you can access these pages.
 
+1. (api docs)[http://localhost:3000/swagger-ui/dist/index.html]
+2. (example app)[http://localhost:3000/front-example/index.html]
+
+## Open welcome page
+
+To confirm your environment, access `http://localhost:4200` to open angular welcome page.
+
+## Install bootstrap and font awesome(optional)
+
+this app use `bootstrap` and `font awesome` for style.
+
+1. bootstrap
+
+official page is [here](https://ng-bootstrap.github.io/#/getting-started).
+
+type or copy and paste these commands.
+
+```
+$ docker exec -it todo ash
+$ npm install --save @ng-bootstrap/ng-bootstrap
+```
+
+then, add `NgbModule.forRoot()` to your `app.module.ts`
+
+```
+@NgModule({
+...
+imports: [
+  ...
+  NgbModule.forRoot(),
+  ...
+],
+...
+})
+```
+
+next, add bootstrapCDN's link tag in your `index.html`.
+
+link tag is `<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">`
+
+```
+<head>
+  ...
+   <!-- bootstrap -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  ...
+</head>
+```
+
+now, bootstrap is ready.
+
+2. font awesome
+
+official page is [here](https://fontawesome.com/get-started)
+
+add script tag to your `index.html`.
+
+script tag is `<script defer src="https://use.fontawesome.com/releases/v5.0.9/js/all.js" integrity="sha384-8iPTk2s/jMVj81dnzb/iFR2sdA7u06vHJyyLlAd4snFpCl/SnyUjRrbdJsw1pGIl" crossorigin="anonymous"></script>`
+
+```
+<head>
+...
+  <!-- font awesome -->
+  <script defer src="https://use.fontawesome.com/releases/v5.0.9/js/all.js" integrity="sha384-8iPTk2s/jMVj81dnzb/iFR2sdA7u06vHJyyLlAd4snFpCl/SnyUjRrbdJsw1pGIl" crossorigin="anonymous"></script>
+...
+</head>
+```
+
+now, font awesome is ready.
+
+
+## Create todos component
+
+create your first component.
+
+```
+$ docker exec -it todo ash
+$ ng generate component todos
+```
+
+## Add todo model
+
+add todo model in `src/app/todo.ts`
+
+```
+export class Todo {
+  id?: number;
+  name?: string;
+  memo?: string;
+  star?: boolean;
+  done?: boolean;
+
+  constructor() {
+    this.name = '';
+    this.star = false;
+    this.done = false;
+  }
+}
+```
+
+## Add todo service
+
+add todo service in `src/app/todo.service.ts`
+this service has only get.
+
+
+```
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+import { Observable } from 'rxjs/Observable';
+import { of } from 'rxjs/observable/of';
+import { catchError, map, tap } from 'rxjs/operators';
+
+import { Todo } from './todo';
+
+const httpOptions = {
+  headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+};
+
+@Injectable()
+export class TodoService {
+
+  private todosUrl = 'http://localhost:3000/todos';
+
+  constructor(
+    private http: HttpClient,
+  ) { }
+
+  // get todos.
+  getTodoes(): Observable<Todo[]> {
+    return this.http.get<Todo[]>(this.todosUrl)
+      .pipe(
+        tap(res => this.log(`fetched todos`)),
+        catchError(this.handleError('getTodoes', []))
+      );
+  }
+
+  /**
+   * common error handler.
+   * @param operation - failed operation name.
+   * @param result - return value.
+   */
+  private handleError<T>(operation = 'operation', result?: T) {
+    return (error: any): Observable<T> => {
+
+      // TODO: better error handle.
+      alert(`${operation} failed: ${error.message}`);
+      return of(result as T);
+    };
+  }
+
+  // write log.
+  private log(message: string) {
+    console.log('TodoService: ' + message);
+  }
+}
+
+```

@@ -31,8 +31,8 @@ these are not do in this hands on.
 
 after you up docker containers, you can access these pages.
 
-1. (api docs)[http://localhost:3000/swagger-ui/dist/index.html]
-2. (example app)[http://localhost:3000/front-example/index.html]
+1. [api docs](http://localhost:3000/swagger-ui/dist/index.html)
+2. [example app](http://localhost:3000/front-example/index.html)
 
 ## Open welcome page
 

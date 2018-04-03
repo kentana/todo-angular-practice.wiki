@@ -202,3 +202,74 @@ create your first component.
 $ docker exec -it todo ash
 $ node_modules/.bin/ng generate component todos
 ```
+
+## Show todos component
+
+modify `src/app/app.component.html`
+
+```
+<app-todos></app-todos>
+```
+
+after you save, browser will change to `todos works!`
+
+## List all Todos
+
+call `getTodos` in todos component.
+
+inject todo service in `todos.component.ts` .
+
+```
+constructor(
+  private todoService: TodoService,
+) {}
+```
+
+while you are typing, you should use code completion to auto import.
+
+if your file will not add import automatically, add this line at the top of the file.
+
+```
+import { TodoService } from '../todo.service';
+```
+
+then, declare todos property to store the result of call get api.
+
+```
+export class TodosComponent implements OnInit {
+  todos: Todo[] = [];
+  ...
+}
+```
+
+next, add a method to call service method.
+
+```
+  ngOnInit() {
+  }
+
+  /**
+   * get todos from api.
+   * @returns void
+   */
+  getTodos(): void {
+    this.todoService.getTodoes()
+      .subscribe(todos => this.todos = todos);
+  }
+```
+
+finally, call this method on init.
+
+```
+  ngOnInit() {
+    this.getTodos();
+  }
+```
+
+`ngOnInit` is one of the life cycle hooks.
+
+if you are interested in life cycle hooks, check (here)[https://angular.io/guide/lifecycle-hooks].
+
+after you save, this app calls get api when todos component has prepared.
+
+## 

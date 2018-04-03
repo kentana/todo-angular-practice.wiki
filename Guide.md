@@ -126,9 +126,9 @@ export class Todo {
 
 add todo service in `src/app/todo.service.ts`
 
-this service has only `get` and `done` .
+this service has only `get` and `update` .
 
-when you need other methods, you can add new methods with reference to `get` and `done` .
+when you need other methods, you can add new methods with reference to `get` and `update` .
 
 ```
 import { Injectable } from '@angular/core';
@@ -162,12 +162,12 @@ export class TodoService {
       );
   }
 
-  // done todo.
-  doneTodo(todo: Todo): Observable<any> {
-    const url = `${this.todosUrl}/${todo.id}/done`;
-    return this.http.put(url, {}, httpOptions).pipe(
-      tap(res => this.log(`done todo`)),
-      catchError(this.handleError<any>('doneTodo'))
+  // update todo.
+  updateTodo(todo: Todo): Observable<any> {
+    const url = `${this.todosUrl}/${todo.id}`;
+    return this.http.put(url, todo, httpOptions).pipe(
+      tap(res => this.log(`updated todo`)),
+      catchError(this.handleError<any>('updateTodo'))
     );
   }
 
@@ -304,4 +304,21 @@ modify `todos.component.html`
 </ng-container>
 ```
 
-`{{}}` 
+`{{}}` is a [template syntax](https://angular.io/guide/template-syntax).
+
+you can write typescript here.
+
+## Update Todo
+
+add a new method to `todos.component.ts`
+
+```
+  /**
+  * save todo.
+  */
+  saveTodo(todo: Todo) {
+    this.todoService.updateTodo(todo).subscribe((res) => {
+      this.getTodos();
+    });
+  }
+```

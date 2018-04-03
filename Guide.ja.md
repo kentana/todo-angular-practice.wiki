@@ -19,12 +19,33 @@
 
 1. リポジトリをforkする
 2. forkしたリポジトリをクローンする
-3. dockerのビルドスクリプトを実行する
+3. dockerのビルドスクリプトを実行する   
   `$ ./script/docker-build.sh`
-4. dockerの起動スクリプトを実行する
+4. dockerの起動スクリプトを実行する   
   `$ ./script/docker-up.sh`
 
 dockerコンテナ実行後、以下のページにアクセスできます。
 
-1. [APIドキュメント]()
-2. 
+1. [APIドキュメント](http://localhost:3000/swagger-ui/dist/index.html)
+2. [実装例](http://localhost:3000/front-example/index.html)
+
+## スタートページを開ける
+
+開発環境の構築に問題がないか確認するため、 `http://localhost:4200` にアクセスしてください。
+
+angularのwelcomeページが出れば大丈夫です。
+
+## bootstrapとfont awesomeのインストール(任意)
+
+実装例では、デザインの調整に `bootstrap` と `font awesome` を使用しています。
+
+1. bootstrap
+
+公式ページは[ここ](https://ng-bootstrap.github.io/#/getting-started)です。
+
+下記のコマンドを実行してください。
+
+```
+$ docker exec -it todo ash
+$ npm install --save @ng-bootstrap/ng-bootstrap
+```

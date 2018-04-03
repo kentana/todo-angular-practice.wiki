@@ -395,6 +395,8 @@ now, you can get all todos and update a todo.
 
 you can add features below at the same way.
 
+you can refer to example app how to implement these features.
+
 - create/delete todos
 - done/undone todos
 - star/unstar todos

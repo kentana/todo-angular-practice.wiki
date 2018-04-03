@@ -370,6 +370,14 @@ info is [here](https://angular.io/guide/template-syntax).
 now, you can get all todos and update a todo.
 So you can do anything!
 
+## Before you finish
+
+before you finish practicing, down docker.
+
+```
+$ ./script/docker-down.sh
+```
+
 ## Reference
 
 - [angular](https://angular.io/docs)

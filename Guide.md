@@ -243,7 +243,7 @@ modify `src/app/app.component.html`
 
 after you save, browser will change to `todos works!`
 
-## List all Todos
+## Get all Todos
 
 call `getTodos` in todos component.
 

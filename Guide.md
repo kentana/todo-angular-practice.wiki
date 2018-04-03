@@ -134,8 +134,10 @@ export class Todo {
 ## Add todo service
 
 add todo service in `src/app/todo.service.ts`
-this service has only get.
 
+this service has only `get` and `done` .
+
+when you need other methods, you can add new methods with reference to `get` and `done` .
 
 ```
 import { Injectable } from '@angular/core';

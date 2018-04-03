@@ -198,3 +198,38 @@ export class TodoService {
   }
 }
 ```
+
+`app.module.ts` にtodo serviceとhttpモジュールを追加します。
+
+```
+...
+imports: [
+    BrowserModule,
+    NgbModule.forRoot(),
+    HttpClientModule,
+],
+...
+providers: [
+  TodoService,
+],
+```
+
+上記の行を足したら、import文を確認してください。
+追加されなかった場合は、ファイル上部に以下を足してください。
+
+```
+import { HttpClientModule } from '@angular/common/http';
+import { TodoService } from './todo.service';
+```
+
+
+## todosコンポーネント作成
+
+todosコンポーネントを作成します。
+
+以下のコマンドを実行してください。
+
+```
+$ docker exec -it todo ash
+$ node_modules/.bin/ng generate component todos
+```

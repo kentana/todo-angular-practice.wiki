@@ -320,6 +320,16 @@ modify `todos.component.html`
 </ng-container>
 ```
 
+`ng-container` is angular's special tag.
+
+this tag do nothing.
+
+detail info is [here](https://angular.io/guide/structural-directives).
+
+`ngFor` is one of structural directives.
+
+structural directives' information is [here](the https://angular.io/guide/structural-directives).
+
 `{{}}` is a [template syntax](https://angular.io/guide/template-syntax).
 
 you can write typescript here.
@@ -364,16 +374,6 @@ next, modify `todos.component.html`
   </div>
 </ng-container>
 ```
-
-`ng-container` is angular's special tag.
-
-this tag do nothing.
-
-detail info is [here](https://angular.io/guide/structural-directives).
-
-`ngFor` is one of structural directives.
-
-structural directives' information is [here](the https://angular.io/guide/structural-directives).
 
 `(click)` is a template syntax.
 

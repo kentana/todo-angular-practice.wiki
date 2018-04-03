@@ -381,6 +381,9 @@ next, modify `todos.component.html`
 </ng-container>
 ```
 
+`[(ngModel)]` is 2 way binding.
+detail info is [here](https://angular.io/guide/forms).
+
 `(click)` is a template syntax.
 
 info is [here](https://angular.io/guide/template-syntax).

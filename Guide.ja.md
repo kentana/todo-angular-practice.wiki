@@ -383,3 +383,30 @@ import { FormsModule } from '@angular/forms';
 
 `(click)` はテンプレートシンタックスです。詳細は[ここ](https://angular.io/guide/template-syntax)です。
 
+
+## 自由に改造する
+
+ここまでで、全てのtodoを取得する処理と指定したtodoを更新する処理を追加しました。
+
+同じ要領で以下の機能を足すことができます。
+
+これらの機能は実装例に実装されていますので、適宜実装例を参照してみてください。
+
+- todoの追加/削除
+- todoを完了にする/未完了にする
+- todoにスターをつける/とる
+
+## チュートリアルを終える前に
+
+チュートリアルを終える前に、以下のコマンドでdockerを終了してください。
+
+```
+$ ./script/docker-down.sh
+```
+
+## 参考URL
+
+- [angular](https://angular.io/docs)
+- [bootstrap](https://getbootstrap.com/docs/4.0/getting-started/introduction/)
+- [font awesome](https://fontawesome.com/icons?d=gallery)
+- [ng-bootstrap](https://ng-bootstrap.github.io/#/getting-started)

@@ -310,6 +310,19 @@ you can write typescript here.
 
 ## Update Todo
 
+before you use input tag, add `FormsModule` to `app.module.ts`
+
+```
+...
+  imports: [
+    NgbModule.forRoot(),
+    BrowserModule,
+    HttpClientModule,
+    FormsModule,
+  ],
+...
+```
+
 add a new method to `todos.component.ts`
 
 ```
@@ -322,3 +335,31 @@ add a new method to `todos.component.ts`
     });
   }
 ```
+
+next, modify `todos.component.html`
+
+```
+<p>Todo List</p>
+
+<ng-container *ngFor="let todo of todos">
+  <div>
+    <input [(ngModel)]="todo.name">
+    <button type="button" class="btn btn-primary add" (click)="saveTodo(todo)">save</button>
+  </div>
+</ng-container>
+```
+
+`ng-container` is angular's special tag.
+
+this tag do nothing.
+
+detail info is [here](https://angular.io/guide/structural-directives).
+
+`ngFor` is one of structural directives.
+
+structural directives' information is [here](the https://angular.io/guide/structural-directives).
+
+`(click)` is a template syntax.
+
+info is [here](https://angular.io/guide/template-syntax).
+
